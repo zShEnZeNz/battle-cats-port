@@ -24,7 +24,8 @@ const API_PATH = '/wv-api/';
  * a browser can simply write those headers, so this keeps other *sites*, stray embeds and crawlers off the shared
  * daily quota - it is not a login and it is not what stops a determined person. Adding one would mean accounts or a
  * secret, and a secret shipped in the page is not one either. */
-const CLIENTS = ['https://webportprojects-cpu.github.io'];
+const CLIENTS = ['https://webportprojects-cpu.github.io',   /* the upstream port */
+                 'https://zshenzenz.github.io'];              /* this fork's port */
 const LOCAL_HOSTS = ['localhost', '127.0.0.1'];   /* any port, so the local test server works */
 
 function caller(request) {
@@ -178,7 +179,7 @@ export default {
 
     const origin = permitted(request, url.origin);
     if (!origin) {
-      return new Response('this relay serves https://webportprojects-cpu.github.io/battle-cats-port/ only\n',
+      return new Response('this relay serves ' + CLIENTS.join(' and ') + ' only\n',
                           { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
