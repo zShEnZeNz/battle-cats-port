@@ -20,7 +20,6 @@
   #ar-credit{position:absolute;z-index:3;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#fff;
              text-decoration:none;white-space:nowrap;line-height:1;letter-spacing:.01em;
              text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 1.5px 0 #000,0 -1.5px 0 #000,1.5px 0 0 #000,-1.5px 0 0 #000}
-  #ar-credit:hover{text-decoration:underline}
   .ar-view{position:absolute;border:0;z-index:4;display:none}
   .ar-alert{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:5}
   .ar-alert>div{background:#fafafa;color:#222;font:15px/1.45 system-ui,sans-serif;max-width:min(80%,520px);padding:20px 22px 12px;
@@ -74,7 +73,7 @@
 <div id="wrap">
   <div id="stage">
     <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
-    <a id="ar-credit" href="https://wasm.rip" target="_blank" rel="noopener">Port by Larpman (Fixed by zShEnZeNz) · wasm.rip</a>
+    <span id="ar-credit">Port by Larpman (Fixed by zShEnZeNz)</span>
   </div>
   <pre id="log"></pre>
   <script>/* the log panel is hidden; add ?log=1 to the URL to show it */ if (!/[?&]log=1/.test(location.search)) document.getElementById('log').style.display = 'none';</script>
